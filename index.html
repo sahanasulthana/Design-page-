@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurelle – Fine Jewellery</title>
+<meta name="claude:search" content="Aurelle is a luxury jewellery e-commerce storefront concept in black and pink. It features a draggable 3D diamond ring in the hero, rendered 3D product images of rings, necklaces, earrings and bangles, a bestsellers grid, a craftsmanship section and a newsletter signup. A front page lets shoppers pick festival gifts, daily wear or antique jewellery, and opening a piece shows a spinnable 3D model and a worn-on-model view with skin tone options. Also known as a jewelry shop UI design.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0D0D0D; --panel:#161214; --line:rgba(247,166,193,.2);
+  --pink:#F7A6C1; --pink-deep:#e0709a; --text:#f6eff2; --muted:#a99aa1;
+  --serif:'Playfair Display',Georgia,serif; --sans:'Jost',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:300;color:var(--text);background:var(--black);overflow-x:hidden;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+
+.promo{background:var(--pink);color:var(--black);text-align:center;font-size:.82rem;padding:9px;font-weight:500}
+nav{position:sticky;top:0;z-index:20;background:rgba(13,13,13,.75);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{font-family:var(--serif);font-style:italic;font-weight:700;font-size:1.75rem;display:flex;align-items:center;gap:9px}
+.logo svg{width:22px;height:22px}
+.links{display:flex;gap:36px;font-size:.95rem;color:#d8cbd0}
+.links a{position:relative;padding:4px 0;transition:color .3s}
+.links a:hover{color:var(--pink)}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--pink);transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.icons{display:flex;gap:10px}
+.icons button{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;transition:background .3s}
+.icons button:hover{background:rgba(247,166,193,.14)}
+.icons svg{width:20px;height:20px;stroke:var(--text);fill:none;stroke-width:1.5}
+.badge{position:absolute;top:2px;right:0;background:var(--pink);color:var(--black);font-size:.65rem;font-weight:500;width:16px;height:16px;border-radius:50%;display:grid;place-items:center}
+
+/* hero */
+.hero{position:relative;min-height:calc(100vh - 110px);display:grid;align-items:center;overflow:hidden;
+  background:radial-gradient(700px 560px at 74% 48%,rgba(247,166,193,.28),transparent 65%),radial-gradient(500px 400px at 5% 90%,rgba(247,166,193,.1),transparent 70%),var(--black)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;position:relative;z-index:2}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(3.1rem,7vw,6.3rem);line-height:1;letter-spacing:-.02em}
+.hero h1 em{display:block;font-weight:500;font-size:.48em;color:var(--pink);margin-bottom:.2em}
+.hero p{max-width:440px;margin:26px 0 36px;font-size:1.1rem;color:var(--muted)}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{position:relative;overflow:hidden;padding:16px 34px;border-radius:99px;font-weight:500;letter-spacing:.03em;transition:transform .3s,box-shadow .3s,background .3s,color .3s;display:inline-block}
+.btn.primary{background:var(--pink);color:var(--black);box-shadow:0 14px 34px -12px rgba(247,166,193,.7)}
+.btn.primary::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s}
+.btn.primary:hover::after{transform:translateX(120%)}
+.btn:hover{transform:translateY(-3px)}
+.btn.ghost{border:1px solid var(--pink);color:var(--pink)}
+.btn.ghost:hover{background:var(--pink);color:var(--black)}
+.stage{position:relative;height:min(640px,72vh);cursor:grab;touch-action:pan-y}
+.stage:active{cursor:grabbing}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.hint{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:.8rem;color:var(--muted);display:flex;gap:8px;align-items:center;pointer-events:none}
+.hint i{width:26px;height:1px;background:var(--pink)}
+.spark{position:absolute;width:22px;height:22px;color:var(--pink);animation:tw 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes tw{0%,100%{transform:scale(.2) rotate(0);opacity:0}50%{transform:scale(1) rotate(90deg);opacity:1}}
+.ring-ring{position:absolute;left:50%;top:48%;width:min(520px,90%);aspect-ratio:1;border:1px solid var(--line);border-radius:50%;transform:translate(-50%,-50%);animation:pulse 5s ease-in-out infinite;pointer-events:none}
+.ring-ring.b{width:min(680px,110%);animation-delay:1.5s}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.06);opacity:.4}}
+
+.marquee{background:var(--pink);color:var(--black);overflow:hidden;white-space:nowrap;padding:16px 0;font-family:var(--serif);font-style:italic;font-size:1.35rem}
+.marquee div{display:inline-block;animation:slide 30s linear infinite}
+.marquee span{margin:0 26px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+section{padding:110px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:54px;flex-wrap:wrap}
+.head h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1.08;max-width:580px}
+.head p{max-width:340px;color:var(--muted)}
+
+/* images */
+.ph{background:linear-gradient(110deg,#1a1316 30%,#2a1c22 50%,#1a1316 70%);background-size:200% 100%;animation:sh 1.6s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.shot{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.shot.ok{opacity:1}
+
+.cols{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:22px}
+.col{position:relative;border-radius:220px 220px 24px 24px;overflow:hidden;min-height:520px;display:flex;align-items:flex-end;padding:30px;border:1px solid var(--line);isolation:isolate;transition:transform .6s cubic-bezier(.2,.7,.2,1),border-color .4s}
+.col:nth-child(2){border-radius:24px 24px 220px 220px;align-items:flex-start}
+.col:hover{transform:translateY(-10px);border-color:var(--pink)}
+.col .shot{position:absolute;inset:0;z-index:-2}
+.col:hover .shot{transform:scale(1.08)}
+.col::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 55%,rgba(13,13,13,.85))}
+.col:nth-child(2)::after{background:linear-gradient(rgba(13,13,13,.85),transparent 45%)}
+.col h3{font-family:var(--serif);font-size:1.9rem;font-weight:500}
+.col small{display:block;color:#d8cbd0}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.img{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.card:hover .shot{transform:scale(1.07)}
+.tag{position:absolute;top:14px;left:14px;z-index:2;background:var(--pink);color:var(--black);font-size:.72rem;font-weight:500;padding:4px 12px;border-radius:99px}
+.heart{position:absolute;z-index:2;top:10px;right:10px;width:38px;height:38px;border-radius:50%;background:rgba(13,13,13,.6);backdrop-filter:blur(6px);display:grid;place-items:center;transition:transform .3s}
+.heart svg{width:18px;stroke:var(--pink);fill:none;stroke-width:1.6;transition:fill .3s}
+.heart.on svg{fill:var(--pink)}
+.heart:active{transform:scale(1.35)}
+.add{position:absolute;z-index:2;left:14px;right:14px;bottom:14px;padding:13px;border-radius:99px;background:var(--pink);color:var(--black);font-weight:500;font-size:.9rem;transform:translateY(80px);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.card:hover .add,.add:focus-visible{transform:none}
+.info{padding:16px 4px;display:flex;justify-content:space-between;gap:10px}
+.info h4{font-family:var(--serif);font-weight:500;font-size:1.15rem}
+.info small{color:var(--muted)}
+.price{font-weight:500;color:var(--pink)}
+
+.craft{background:var(--panel);position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.craft::before{content:"";position:absolute;width:520px;height:520px;right:-140px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(247,166,193,.25),transparent 65%)}
+.craft .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;position:relative}
+.craft h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,4.4vw,3.6rem);line-height:1.1;margin-bottom:22px}
+.craft p{color:var(--muted);max-width:460px;margin-bottom:28px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.stat{border:1px solid var(--line);border-radius:20px;padding:30px;color:var(--muted);transition:background .4s,transform .4s,border-color .4s}
+.stat:hover{background:rgba(247,166,193,.08);transform:translateY(-6px);border-color:var(--pink)}
+.stat b{display:block;font-family:var(--serif);font-size:2.7rem;color:var(--pink);font-weight:500}
+
+.quote{text-align:center}
+.quote blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(1.6rem,3.4vw,2.6rem);max-width:860px;margin:0 auto 20px;line-height:1.35}
+.news{margin:0 28px 90px;border-radius:36px;padding:80px 28px;text-align:center;color:var(--black);background:linear-gradient(135deg,var(--pink),#ffd3e2 55%,var(--pink));position:relative;overflow:hidden}
+.news h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4vw,3.2rem);margin-bottom:10px}
+.news form{display:flex;max-width:480px;margin:30px auto 0;background:var(--black);border-radius:99px;padding:6px}
+.news input{flex:1;border:0;background:none;padding:0 22px;font:inherit;color:var(--text);min-width:0}
+.news input:focus{outline:none}
+.news input::placeholder{color:var(--muted)}
+.news .btn{padding:14px 28px}
+
+footer{background:#080808;color:var(--muted);padding:70px 0 30px;border-top:1px solid var(--line)}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+footer h5{color:var(--text);font-weight:500;margin-bottom:14px}
+footer li{list-style:none;margin:8px 0}
+footer li a:hover{color:var(--pink)}
+footer .logo{color:var(--text);margin-bottom:12px}
+.copy{text-align:center;margin-top:50px;font-size:.85rem;opacity:.6}
+
+.rise{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rise.in{opacity:1;transform:none}
+
+/* front page + category filter */
+.front{position:fixed;inset:0;z-index:60;overflow:auto;display:grid;place-items:center;padding:28px;background:radial-gradient(800px 600px at 50% 30%,rgba(247,166,193,.24),transparent 65%),var(--black);transition:opacity .7s,visibility .7s}
+.front.gone{opacity:0;visibility:hidden;pointer-events:none}
+.front .inner{width:min(1120px,100%);text-align:center;padding:10px 0}
+.front .logo{justify-content:center;margin-bottom:22px}
+.front h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,5vw,4rem);line-height:1.05;margin-bottom:12px}
+.front .sub{color:var(--muted);max-width:480px;margin:0 auto 34px}
+.fcats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.fc{position:relative;aspect-ratio:3/4;max-height:52vh;width:100%;margin:0 auto;border-radius:200px 200px 22px 22px;overflow:hidden;border:1px solid var(--line);text-align:left;display:flex;align-items:flex-end;padding:26px;isolation:isolate;transition:transform .6s cubic-bezier(.2,.7,.2,1),border-color .4s;animation:fcin .9s both}
+.fc:nth-child(2){border-radius:22px 22px 200px 200px;align-items:flex-start}
+@keyframes fcin{from{opacity:0;transform:translateY(40px)}}
+.fc:hover{transform:translateY(-10px);border-color:var(--pink)}
+.fc .shot{position:absolute;inset:0;z-index:-2}
+.fc:hover .shot{transform:scale(1.08)}
+.fc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 50%,rgba(13,13,13,.9))}
+.fc:nth-child(2)::after{background:linear-gradient(rgba(13,13,13,.9),transparent 50%)}
+.fc h3{font-family:var(--serif);font-size:1.8rem;font-weight:500}
+.fc small{display:block;color:#d8cbd0;margin-bottom:12px}
+.fc .go{display:inline-block;background:var(--pink);color:var(--black);font-weight:500;font-size:.85rem;padding:7px 16px;border-radius:99px}
+.front .skip{margin-top:28px}
+@media(max-width:760px){.fcats{grid-template-columns:1fr}.fc{aspect-ratio:16/10;max-height:none;border-radius:22px!important;align-items:flex-end!important}.fc:nth-child(2)::after{background:linear-gradient(transparent 50%,rgba(13,13,13,.9))}}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:-20px 0 36px}
+.chips button{padding:10px 22px;border:1px solid var(--line);border-radius:99px;transition:all .3s}
+.chips button:hover{border-color:var(--pink);color:var(--pink)}
+.chips button.on{background:var(--pink);color:var(--black);border-color:var(--pink)}
+.card[hidden]{display:none}
+/* product viewer */
+.card{cursor:pointer}
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:20px;background:rgba(5,5,5,.8);backdrop-filter:blur(10px)}
+.modal.open{display:grid}
+.sheet{width:min(1060px,100%);max-height:94vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:28px;display:grid;grid-template-columns:1.1fr .9fr;animation:pop .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.97)}}
+.vw{position:relative;aspect-ratio:4/5;background:radial-gradient(circle at 50% 40%,#4a2434,#120b0e 72%);border-radius:28px 0 0 28px;overflow:hidden;cursor:grab;touch-action:pan-y}
+.vw canvas{position:absolute;inset:0;width:100%;height:100%}
+.worn{position:absolute;inset:0;display:none}
+.worn svg{position:absolute;inset:0;width:100%;height:100%}
+.jw{position:absolute;filter:drop-shadow(0 5px 7px rgba(0,0,0,.5));opacity:0;animation:fi .9s .15s forwards}
+@keyframes fi{to{opacity:1}}
+.tabs{position:absolute;left:50%;top:16px;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(13,13,13,.7);backdrop-filter:blur(8px);border:1px solid var(--line);z-index:3}
+.tabs button{padding:8px 18px;border-radius:99px;font-size:.9rem;color:var(--muted);transition:all .3s}
+.tabs button.on{background:var(--pink);color:var(--black);font-weight:500}
+.tone{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:none;gap:10px;z-index:3;padding:8px 12px;border-radius:99px;background:rgba(13,13,13,.7);border:1px solid var(--line)}
+.tone button{width:24px;height:24px;border-radius:50%;border:2px solid transparent;outline:1px solid rgba(255,255,255,.2)}
+.tone button.on{border-color:var(--pink)}
+.detail{padding:48px 40px;display:flex;flex-direction:column;gap:14px;position:relative}
+.detail h3{font-family:var(--serif);font-weight:500;font-size:2.1rem;line-height:1.1}
+.detail .price{font-size:1.4rem}
+.detail p{color:var(--muted)}
+.detail ul{list-style:none;border-top:1px solid var(--line)}
+.detail li{padding:10px 0;border-bottom:1px solid var(--line);color:#d8cbd0}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}
+.sizes button{min-width:46px;padding:9px 14px;border:1px solid var(--line);border-radius:99px;transition:all .3s}
+.sizes button.on,.sizes button:hover{border-color:var(--pink);color:var(--pink)}
+.x{position:absolute;top:14px;right:16px;width:40px;height:40px;border-radius:50%;font-size:1.6rem;line-height:1;display:grid;place-items:center}
+.x:hover{background:rgba(247,166,193,.14)}
+.detail .btn{margin-top:auto;text-align:center}
+@media(max-width:860px){.sheet{grid-template-columns:1fr}.vw{border-radius:28px 28px 0 0}.detail{padding:30px 24px}}
+@media(max-width:960px){
+  .links{display:none}
+  .hero .wrap,.craft .wrap{grid-template-columns:1fr}
+  .stage{height:440px}
+  .cols{grid-template-columns:1fr}
+  .col{min-height:440px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  footer .wrap{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="promo">Complimentary insured shipping on every order and 30-day returns</div>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#F7A6C1" stroke-width="1.6"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 6 3-6M12 21 9 9m3 12 3-12"/></svg>Aurelle</a>
+    <div class="links"><a href="#collections">Collections</a><a href="#best">Bestsellers</a><a href="#craft">Our craft</a><a href="#journal">Journal</a></div>
+    <div class="icons">
+      <button aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+      <button aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg></button>
+      <button aria-label="Bag, 2 items"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><span class="badge" id="count">2</span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="rise"><em>Made to be kept,</em>Jewellery that outshines the moment.</h1>
+      <p class="rise" style="transition-delay:.15s">Hand-set diamonds and recycled 18k rose gold, designed in our atelier and ready to wear for a lifetime.</p>
+      <div class="btns rise" style="transition-delay:.3s"><a href="#best" class="btn primary">Shop the collection</a><a href="#collections" class="btn ghost">Explore rings</a></div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="ring-ring"></div><div class="ring-ring b"></div>
+      <svg class="spark" style="left:14%;top:14%"><use href="#star"/></svg>
+      <svg class="spark" style="right:10%;top:24%;width:16px;height:16px;animation-delay:1.1s"><use href="#star"/></svg>
+      <svg class="spark" style="left:20%;bottom:24%;width:14px;height:14px;animation-delay:2s"><use href="#star"/></svg>
+      <svg class="spark" style="right:20%;bottom:30%;animation-delay:.6s"><use href="#star"/></svg>
+      <canvas id="hero3d" aria-label="Interactive 3D diamond ring" role="img"></canvas>
+      <div class="hint"><i></i>Drag to rotate<i></i></div>
+    </div>
+  </div>
+</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="star" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z" fill="currentColor"/></symbol></svg>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Conflict-free diamonds</span><span>✦</span><span>Recycled 18k gold</span><span>✦</span><span>Hand-set in our atelier</span><span>✦</span><span>Lifetime care</span><span>✦</span>
+  <span>Conflict-free diamonds</span><span>✦</span><span>Recycled 18k gold</span><span>✦</span><span>Hand-set in our atelier</span><span>✦</span><span>Lifetime care</span><span>✦</span>
+</div></div>
+
+<section id="collections">
+  <div class="wrap">
+    <div class="head"><h2>Three ways to begin a collection</h2><p>Each piece is cut, set and polished by one maker from start to finish.</p></div>
+    <div class="cols">
+      <a href="#best" class="col ph"><img class="shot" data-m="ring" alt="Diamond ring"><div><h3>Rings</h3><small>Solitaires, halos and eternity bands</small></div></a>
+      <a href="#best" class="col ph"><img class="shot" data-m="pendant" alt="Diamond pendant necklace"><div><h3>Necklaces</h3><small>Pendants that sit at the collarbone</small></div></a>
+      <a href="#best" class="col ph"><img class="shot" data-m="earring" alt="Diamond drop earrings"><div><h3>Earrings</h3><small>Drops, studs and huggies</small></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="best" style="background:var(--panel);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head"><h2>Bestsellers this season</h2><p>Open any piece to spin it in 3D and see it worn on a model.</p><a href="#" class="btn ghost">View all 120 pieces</a></div>
+    <div class="chips" id="chips"><button class="on" data-c="all">All</button><button data-c="festival">Festival gifts</button><button data-c="daily">Daily wear</button><button data-c="antique">Antique</button></div>
+    <div class="grid">
+      <article class="card rise"><div class="img ph"><span class="tag">New</span><button class="heart" aria-label="Save to wishlist"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a5 5 0 0 1 8-3 5 5 0 0 1 8 3c0 6-8 11-8 11z"/></svg></button><img class="shot" data-m="ring2" alt="Seraphine Solitaire ring"><button class="add">Add to bag</button></div>
+        <div class="info"><div><h4>Seraphine Solitaire</h4><small>1.2 ct round, 18k rose gold</small></div><span class="price">$3,200</span></div></article>
+      <article class="card rise" style="transition-delay:.1s"><div class="img ph"><button class="heart" aria-label="Save to wishlist"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a5 5 0 0 1 8-3 5 5 0 0 1 8 3c0 6-8 11-8 11z"/></svg></button><img class="shot" data-m="pendant" alt="Dewdrop Pendant"><button class="add">Add to bag</button></div>
+        <div class="info"><div><h4>Dewdrop Pendant</h4><small>Pear diamond, 42 cm chain</small></div><span class="price">$1,850</span></div></article>
+      <article class="card rise" style="transition-delay:.2s"><div class="img ph"><span class="tag">Bestseller</span><button class="heart" aria-label="Save to wishlist"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a5 5 0 0 1 8-3 5 5 0 0 1 8 3c0 6-8 11-8 11z"/></svg></button><img class="shot" data-m="earring" alt="Aurora Drop Earrings"><button class="add">Add to bag</button></div>
+        <div class="info"><div><h4>Aurora Drop Earrings</h4><small>Pair, 0.9 ct total</small></div><span class="price">$2,400</span></div></article>
+      <article class="card rise" style="transition-delay:.3s"><div class="img ph"><button class="heart" aria-label="Save to wishlist"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a5 5 0 0 1 8-3 5 5 0 0 1 8 3c0 6-8 11-8 11z"/></svg></button><img class="shot" data-m="bangle" alt="Lumen Bangle"><button class="add">Add to bag</button></div>
+        <div class="info"><div><h4>Lumen Bangle</h4><small>Three stones, polished finish</small></div><span class="price">$1,150</span></div></article>
+      <article class="card rise"><div class="img ph"><span class="tag">New</span><button class="heart" aria-label="Save to wishlist"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a5 5 0 0 1 8-3 5 5 0 0 1 8 3c0 6-8 11-8 11z"/></svg></button><img class="shot" data-m="stud" alt="Everyday Studs"><button class="add">Add to bag</button></div>
+        <div class="info"><div><h4>Everyday Studs</h4><small>Pair, 0.5 ct total</small></div><span class="price">$640</span></div></article>
+      <article class="card rise"><div class="img ph"><span class="tag">Antique</span><button class="heart" aria-label="Save to wishlist"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a5 5 0 0 1 8-3 5 5 0 0 1 8 3c0 6-8 11-8 11z"/></svg></button><img class="shot" data-m="a_bangle" alt="Heirloom Bangle"><button class="add">Add to bag</button></div>
+        <div class="info"><div><h4>Heirloom Bangle</h4><small>Beaded border, antique finish</small></div><span class="price">$1,480</span></div></article>
+      <article class="card rise"><div class="img ph"><span class="tag">Antique</span><button class="heart" aria-label="Save to wishlist"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a5 5 0 0 1 8-3 5 5 0 0 1 8 3c0 6-8 11-8 11z"/></svg></button><img class="shot" data-m="a_pendant" alt="Temple Medallion"><button class="add">Add to bag</button></div>
+        <div class="info"><div><h4>Temple Medallion</h4><small>Round diamond, antique gold</small></div><span class="price">$2,150</span></div></article>
+      <article class="card rise"><div class="img ph"><span class="tag">Antique</span><button class="heart" aria-label="Save to wishlist"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a5 5 0 0 1 8-3 5 5 0 0 1 8 3c0 6-8 11-8 11z"/></svg></button><img class="shot" data-m="a_earring" alt="Regal Jhumka Earrings"><button class="add">Add to bag</button></div>
+        <div class="info"><div><h4>Regal Jhumka Earrings</h4><small>Pearl drops, antique gold</small></div><span class="price">$1,920</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="craft" id="craft">
+  <div class="wrap">
+    <div><h2>Every stone is chosen by hand, and set by the same hands.</h2><p>We work with small mines and certified labs, then cut and set each diamond in our atelier. Your piece arrives with its grading report and a lifetime care plan.</p><a href="#" class="btn primary">Meet the makers</a></div>
+    <div class="stats">
+      <div class="stat"><b>100%</b>Recycled gold</div>
+      <div class="stat"><b>48 hrs</b>Average crafting time</div>
+      <div class="stat"><b>GIA</b>Certified stones</div>
+      <div class="stat"><b>For life</b>Free cleaning and resizing</div>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="journal">
+  <div class="wrap">
+    <blockquote>“It arrived in a black velvet box and I cried before I even opened it. The ring looks even better in daylight.”</blockquote>
+    <p style="color:var(--muted)">Maya R., Seraphine Solitaire</p>
+  </div>
+</section>
+
+<div class="news">
+  <h2>Early access to new collections</h2>
+  <p>Join the list for first looks and private sales. One email a month.</p>
+  <form onsubmit="event.preventDefault();this.querySelector('button').textContent='You’re on the list'">
+    <input type="email" placeholder="Your email address" aria-label="Email address">
+    <button class="btn primary">Join the list</button>
+  </form>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><a href="#" class="logo">Aurelle</a><p style="max-width:280px">Fine jewellery made with recycled gold and conflict-free diamonds.</p></div>
+    <div><h5>Shop</h5><ul><li><a href="#">Rings</a></li><li><a href="#">Necklaces</a></li><li><a href="#">Earrings</a></li><li><a href="#">Bangles</a></li></ul></div>
+    <div><h5>Help</h5><ul><li><a href="#">Ring size guide</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Care plan</a></li></ul></div>
+    <div><h5>Visit</h5><ul><li>12 Rue de la Paix</li><li>Mon to Sat, 10am to 7pm</li><li><a href="#">Book an appointment</a></li></ul></div>
+  </div>
+  <p class="copy">© 2026 Aurelle Fine Jewellery. Design concept for The UI Challenge.</p>
+</footer>
+
+<div class="front" id="front" role="dialog" aria-label="Shop by category">
+  <div class="inner">
+    <a href="#" class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#F7A6C1" stroke-width="1.6"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 6 3-6M12 21 9 9m3 12 3-12"/></svg>Aurelle</a>
+    <h1>Find the piece for every moment</h1>
+    <p class="sub">Choose where to begin. You can switch category at any time from the bestsellers.</p>
+    <div class="fcats">
+      <button class="fc ph" data-c="festival" style="animation-delay:.1s"><img class="shot" data-m="ring2" alt=""><div><h3>Festival gifts</h3><small>Rings and earrings made to be unwrapped</small><span class="go">Shop festival gifts</span></div></button>
+      <button class="fc ph" data-c="daily" style="animation-delay:.25s"><img class="shot" data-m="pendant" alt=""><div><h3>Daily wear</h3><small>Light, easy pieces for every day</small><span class="go">Shop daily wear</span></div></button>
+      <button class="fc ph" data-c="antique" style="animation-delay:.4s"><img class="shot" data-m="a_earring" alt=""><div><h3>Antique</h3><small>Aged gold with heirloom detailing</small><span class="go">Shop antique</span></div></button>
+    </div>
+    <button class="btn ghost skip" data-c="all">Browse everything</button>
+  </div>
+</div>
+
+<div class="modal" id="mdl" role="dialog" aria-modal="true" aria-label="Product details">
+  <div class="sheet">
+    <div class="vw" id="vw">
+      <canvas id="pcv"></canvas>
+      <div class="worn" id="wrn"></div>
+      <div class="tabs"><button class="on" data-t="3d">3D view</button><button data-t="worn">Worn</button></div>
+      <div class="tone" id="tone" aria-label="Model skin tone"><button class="on" data-sk="#f1cbb5" data-sh="#d9a98f" style="background:#f1cbb5" aria-label="Light"></button><button data-sk="#c98f6b" data-sh="#a86d4c" style="background:#c98f6b" aria-label="Medium"></button><button data-sk="#7b4a32" data-sh="#5a3322" style="background:#7b4a32" aria-label="Deep"></button></div>
+    </div>
+    <div class="detail">
+      <button class="x" id="pclose" aria-label="Close">×</button>
+      <h3 id="pn"></h3><p class="price" id="pp"></p><p id="pd"></p>
+      <ul id="ps"></ul>
+      <div class="sizes" id="sizes"></div>
+      <button class="btn primary" id="pa">Add to bag</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+<script>
+/* ---------- page interactions ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rise').forEach(el=>io.observe(el));
+document.querySelectorAll('.heart').forEach(h=>h.addEventListener('click',()=>h.classList.toggle('on')));
+const count=document.getElementById('count');
+document.querySelectorAll('.add').forEach(b=>b.addEventListener('click',()=>{count.textContent=+count.textContent+1;b.textContent='Added to bag';setTimeout(()=>b.textContent='Add to bag',1400)}));
+
+/* ---------- 3D jewellery ---------- */
+const T=THREE;
+const ROSE=0xf4a8b8;
+
+// studio lighting baked into an environment map: bright softboxes in black and pink
+function makeEnv(renderer){
+  const s=new T.Scene(); s.background=new T.Color(0x030303);
+  const panel=(w,h,pos,i,tint)=>{
+    const c=new T.Color().setRGB(tint[0]*i,tint[1]*i,tint[2]*i);
+    const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:c,side:T.DoubleSide}));
+    m.position.set(...pos); m.lookAt(0,0,0); s.add(m);
+  };
+  const W=[1,1,1],P=[1,.55,.72];
+  panel(10,10,[0,9,0],7,W);
+  panel(4,12,[-9,2,2],6,P);
+  panel(4,12,[9,3,-1],5,W);
+  panel(14,3,[0,1,-9],5,P);
+  panel(8,2,[0,-4,8],2.5,W);
+  panel(3,3,[6,6,6],10,W);
+  panel(3,3,[-6,5,-6],9,P);
+  const pm=new T.PMREMGenerator(renderer);
+  const tex=pm.fromScene(s,.015).texture; pm.dispose(); return tex;
+}
+
+// brilliant-cut diamond: faceted lathe, 16 sides
+const prof=[[0.0001,-.85],[.58,-.42],[1,0],[1,.07],[.88,.2],[.7,.3],[0.0001,.3]].map(p=>new T.Vector2(p[0],p[1]));
+const DG=new T.LatheGeometry(prof,16);
+const DM=new T.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:0,transmission:1,thickness:1.6,ior:2.33,
+  envMapIntensity:3.2,clearcoat:1,iridescence:.5,iridescenceIOR:1.8,flatShading:true,side:T.DoubleSide});
+const PAVE=new T.MeshPhysicalMaterial({color:0xffffff,metalness:.1,roughness:0,envMapIntensity:3.5,clearcoat:1,flatShading:true});
+const GOLDR=new T.MeshPhysicalMaterial({color:ROSE,metalness:1,roughness:.14,envMapIntensity:1.7,clearcoat:.5,clearcoatRoughness:.1});
+const GOLDA=new T.MeshPhysicalMaterial({color:0xa9794f,metalness:1,roughness:.42,envMapIntensity:1.2,clearcoat:.15});
+let GOLD=GOLDR;
+// build a piece with the aged, antique gold finish
+const ant=f=>(...a)=>{GOLD=GOLDA;const m=f(...a);GOLD=GOLDR;return m};
+
+const dia=(s,mat=DM)=>{const m=new T.Mesh(DG,mat);m.scale.setScalar(s);return m};
+const up=new T.Vector3(0,1,0);
+const orient=(m,dir)=>m.quaternion.setFromUnitVectors(up,dir.clone().normalize());
+function rod(a,b,r,mat=GOLD){
+  const d=b.clone().sub(a),m=new T.Mesh(new T.CylinderGeometry(r,r,d.length(),12),mat);
+  m.position.copy(a).add(b).multiplyScalar(.5); orient(m,d); return m;
+}
+function ball(p,r){const m=new T.Mesh(new T.SphereGeometry(r,16,12),GOLD);m.position.copy(p);return m}
+
+function ringModel(halo){
+  const g=new T.Group();
+  g.add(new T.Mesh(new T.TorusGeometry(1,.1,32,140),GOLD));
+  const cy=1.68; // girdle height of the centre stone
+  const stone=dia(.62); stone.position.y=cy; g.add(stone);
+  const cone=new T.Mesh(new T.CylinderGeometry(.36,.1,.5,24,1,true),new T.MeshPhysicalMaterial({color:ROSE,metalness:1,roughness:.14,side:T.DoubleSide}));
+  cone.position.y=1.35; g.add(cone);
+  const collar=new T.Mesh(new T.TorusGeometry(.4,.04,16,48),GOLD); collar.rotation.x=Math.PI/2; collar.position.y=1.15; g.add(collar);
+  for(let i=0;i<6;i++){
+    const a=i/6*Math.PI*2+.26,c=Math.cos(a),s=Math.sin(a);
+    const lo=new T.Vector3(c*.22,1.15,s*.22),hi=new T.Vector3(c*.62,cy+.1,s*.62);
+    g.add(rod(lo,hi,.035)); g.add(ball(hi,.055));
+  }
+  for(let k=0;k<7;k++){
+    for(const sgn of [-1,1]){
+      const th=Math.PI/2+sgn*(.26+k*.11),r=1.09,p=new T.Vector3(Math.cos(th)*r,Math.sin(th)*r,0);
+      const m=dia(.08-k*.004,PAVE); m.position.copy(p); orient(m,p); g.add(m);
+    }
+  }
+  if(halo){
+    const plate=new T.Mesh(new T.CylinderGeometry(.92,.5,.22,32),GOLD); plate.position.y=cy-.2; g.add(plate);
+    for(let i=0;i<14;i++){
+      const a=i/14*Math.PI*2,m=dia(.15,PAVE); m.position.set(Math.cos(a)*.8,cy-.02,Math.sin(a)*.8); g.add(m);
+    }
+  }
+  return g;
+}
+
+// pear-shaped stone: round end up, point down, table facing the camera
+function pearGeo(){
+  const g=DG.clone(),p=g.attributes.position;
+  for(let i=0;i<p.count;i++){
+    let x=p.getX(i),z=p.getZ(i);
+    if(z>0) x*=1-.6*Math.pow(z,1.2);
+    p.setX(i,x); p.setZ(i,z*1.35);
+  }
+  g.rotateX(Math.PI/2); g.computeVertexNormals(); return g;
+}
+const PG=pearGeo();
+function bezel(r=.065){
+  const pts=[];
+  for(let i=0;i<64;i++){
+    const th=i/64*Math.PI*2,sn=Math.sin(th),x=Math.cos(th)*(sn>0?1-.6*Math.pow(sn,1.2):1);
+    pts.push(new T.Vector3(x,-sn*1.35,0));
+  }
+  return new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts,true),96,r,12,true),GOLD);
+}
+function pear(s){const g=new T.Group();g.add(new T.Mesh(PG,DM),bezel());g.scale.setScalar(s);return g}
+
+function medallion(){
+  const g=new T.Group(),bead=new T.SphereGeometry(.05,10,8);
+  const face=new T.Mesh(new T.CylinderGeometry(.92,.92,.12,48),GOLD); face.rotation.x=Math.PI/2; g.add(face);
+  g.add(new T.Mesh(new T.TorusGeometry(.95,.07,16,64),GOLD));
+  const inner=new T.Mesh(new T.TorusGeometry(.62,.03,12,56),GOLD); inner.position.z=.07; g.add(inner);
+  for(let i=0;i<28;i++){const a=i/28*Math.PI*2,b=new T.Mesh(bead,GOLD);b.position.set(Math.cos(a)*.78,Math.sin(a)*.78,.07);g.add(b)}
+  const c=dia(.42); c.rotation.x=Math.PI/2; c.position.z=.1; g.add(c);
+  const cb=new T.Mesh(new T.TorusGeometry(.42,.04,12,40),GOLD); cb.position.z=.1; g.add(cb);
+  return g;
+}
+function pendantModel(kind){
+  const med=kind==='med',top=med?1:1.35*.85,g=new T.Group(),main=med?medallion():pear(.85); g.add(main);
+  const bail=new T.Mesh(new T.TorusGeometry(.14,.035,12,32),GOLD); bail.position.set(0,top+.12,0); bail.rotation.y=Math.PI/2; g.add(bail);
+  const curve=new T.CatmullRomCurve3([[-2.2,3.1,0],[-1.4,2.2,0],[-.55,1.55,0],[0,top+.16,0],[.55,1.55,0],[1.4,2.2,0],[2.2,3.1,0]].map(a=>new T.Vector3(...a)));
+  const N=44,lg=new T.TorusGeometry(.07,.018,10,20);
+  for(let i=0;i<=N;i++){
+    const t=i/N,p=curve.getPointAt(t),tg=curve.getTangentAt(t),l=new T.Mesh(lg,GOLD);
+    l.position.copy(p); l.scale.x=1.5; l.rotation.z=Math.atan2(tg.y,tg.x); if(i%2) l.rotation.x=Math.PI/2; g.add(l);
+  }
+  return g;
+}
+
+function earringModel(single){
+  const g=new T.Group();
+  for(const sx of single?[0]:[-1,1]){
+    const e=new T.Group(); e.position.x=sx*.95;
+    const stud=dia(.3); stud.rotation.x=Math.PI/2; stud.position.set(0,1.5,0);
+    const sb=new T.Mesh(new T.TorusGeometry(.3,.04,12,40),GOLD); sb.position.set(0,1.5,0);
+    e.add(stud,sb,rod(new T.Vector3(0,1.2,0),new T.Vector3(0,.82,0),.03));
+    const lk=new T.Mesh(new T.TorusGeometry(.09,.025,10,24),GOLD); lk.position.set(0,.78,0); lk.rotation.y=Math.PI/2; e.add(lk);
+    const p=pear(.5); p.position.y=0; e.add(p);
+    g.add(e);
+  }
+  return g;
+}
+
+function studModel(single){
+  const g=new T.Group();
+  for(const sx of single?[0]:[-1,1]){
+    const s=dia(.5); s.rotation.x=Math.PI/2; s.position.x=sx*.85;
+    const c=new T.Mesh(new T.TorusGeometry(.5,.07,14,40),GOLD); c.position.x=sx*.85;
+    g.add(s,c);
+  }
+  return g;
+}
+function jhumkaModel(single){
+  const g=new T.Group(),pearl=new T.MeshPhysicalMaterial({color:0xfff2f5,roughness:.18,clearcoat:1,envMapIntensity:1.8}),bead=new T.SphereGeometry(.05,10,8),pg=new T.SphereGeometry(.075,16,12);
+  for(const sx of single?[0]:[-1,1]){
+    const e=new T.Group(); e.position.x=sx*1.0;
+    const stud=dia(.28); stud.rotation.x=Math.PI/2; stud.position.y=1.35;
+    const sb=new T.Mesh(new T.TorusGeometry(.28,.04,12,40),GOLD); sb.position.y=1.35;
+    const dome=new T.Mesh(new T.SphereGeometry(.7,40,20,0,Math.PI*2,0,Math.PI/2),GOLD); dome.scale.y=.95; dome.position.y=.15;
+    const rim=new T.Mesh(new T.TorusGeometry(.7,.045,12,56),GOLD); rim.rotation.x=Math.PI/2; rim.position.y=.15;
+    e.add(stud,sb,dome,rim,rod(new T.Vector3(0,1.1,0),new T.Vector3(0,.83,0),.03));
+    [[.45,8],[.85,13],[1.2,18]].forEach(([phi,n])=>{for(let i=0;i<n;i++){const a=i/n*Math.PI*2,b=new T.Mesh(bead,GOLD);b.position.set(Math.cos(a)*.7*Math.sin(phi),.15+.665*Math.cos(phi),Math.sin(a)*.7*Math.sin(phi));e.add(b)}});
+    for(let i=0;i<18;i++){const a=i/18*Math.PI*2,p=new T.Mesh(pg,pearl);p.position.set(Math.cos(a)*.7,-.04,Math.sin(a)*.7);e.add(p)}
+    g.add(e);
+  }
+  return g;
+}
+function bangleModel(worn,ornate){
+  const g=new T.Group(),band=new T.Mesh(new T.TorusGeometry(1.6,.13,32,160),GOLD);
+  band.scale.z=1.7; g.add(band);
+  [[0,0],[.16,.9],[-.16,.9]].forEach(([d,_],i)=>{});
+  const spots=[[Math.PI/2,.34],[Math.PI/2+.2,.24],[Math.PI/2-.2,.24]];
+  for(const [th,s] of spots){
+    const p=new T.Vector3(Math.cos(th)*1.78,Math.sin(th)*1.78,0),m=dia(s);
+    m.position.copy(p); orient(m,p); g.add(m);
+    const c=new T.Mesh(new T.TorusGeometry(s*.95,.03,10,32),GOLD);
+    c.position.copy(p).multiplyScalar(.985); orient(c,p); c.rotateX(Math.PI/2); g.add(c);
+  }
+  if(ornate){const bg=new T.SphereGeometry(.06,10,8);for(let i=0;i<40;i++){const th=i/40*Math.PI*2;if(Math.abs(th-Math.PI/2)<.45)continue;for(const z of [-.15,.15]){const b=new T.Mesh(bg,GOLD);b.position.set(Math.cos(th)*1.74,Math.sin(th)*1.74,z);g.add(b)}}}
+  g.rotation.x=worn?Math.PI/2-.22:1.05; return g;
+}
+
+function bgTexture(){
+  const c=document.createElement('canvas'); c.width=256; c.height=320;
+  const x=c.getContext('2d'),gr=x.createRadialGradient(128,140,10,128,150,230);
+  gr.addColorStop(0,'#52283a'); gr.addColorStop(.55,'#1a0f14'); gr.addColorStop(1,'#0d0d0d');
+  x.fillStyle=gr; x.fillRect(0,0,256,320);
+  const t=new T.CanvasTexture(c); t.colorSpace=T.SRGBColorSpace; return t;
+}
+function setupRenderer(r){
+  r.toneMapping=T.ACESFilmicToneMapping; r.toneMappingExposure=1.15; return r;
+}
+function addLights(scene){
+  const k=new T.DirectionalLight(0xffffff,2.2); k.position.set(3,6,5); scene.add(k);
+  const p=new T.PointLight(0xf7a6c1,40,20); p.position.set(-4,2,4); scene.add(p);
+}
+
+try{
+  /* product and collection photography: rendered once into images */
+  const W=720,H=900,r=setupRenderer(new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}));
+  r.setPixelRatio(1); r.setSize(W,H);
+  const env=makeEnv(r),bg=bgTexture();
+  const jobs=window.JOBS={
+    ring:  [ringModel,   {ry:-.7,rx:.3, y:-.3, z:8.2}],
+    ring2: [()=>ringModel(true),{ry:.9, rx:.55,y:-.3, z:8.2}],
+    pendant:[pendantModel,{ry:0,  rx:0,  y:-.9, z:9.6}],
+    earring:[earringModel,{ry:.12,rx:0,  y:-.35,z:8.2}],
+    bangle:[bangleModel, {ry:-.5,rx:0,  y:0,   z:9.4}],
+    stud:[()=>studModel(),{ry:.1,y:0,z:7}],
+    a_bangle:[ant(()=>bangleModel(false,true)),{ry:-.5,rx:0,y:0,z:9.4}],
+    a_pendant:[ant(()=>pendantModel('med')),{ry:0,rx:0,y:-1,z:9.6}],
+    a_earring:[ant(()=>jhumkaModel()),{ry:.12,rx:0,y:-.8,z:8.2}]
+  };
+  const done={};
+  for(const k in jobs){
+    const [mk,o]=jobs[k],scene=new T.Scene(); scene.background=bg; scene.environment=env; addLights(scene);
+    const m=mk(); m.rotation.y+=o.ry; m.rotation.x+=o.rx; m.position.y=o.y; scene.add(m);
+    const cam=new T.PerspectiveCamera(32,W/H,.1,50); cam.position.set(0,.4,o.z); cam.lookAt(0,0,0);
+    r.render(scene,cam); r.render(scene,cam);
+    done[k]=r.domElement.toDataURL('image/jpeg',.92);
+  }
+  // transparent cut-outs of each piece, used for the worn-on-model view
+  const r2=setupRenderer(new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}));
+  r2.setPixelRatio(1); r2.setSize(600,600); r2.setClearColor(0,0);
+  const env2=makeEnv(r2);
+  const WJ={
+    pendant:[pendantModel,{y:-.98,z:9.07}],
+    earring:[()=>earringModel(true),{y:-.56,z:6.28}],
+    ring2:[()=>ringModel(true),{rx:Math.PI/2,ry:.1,y:0,z:7.2}],
+    bangle:[()=>bangleModel(true),{y:0,z:7.32}],
+    stud:[()=>studModel(true),{y:0,z:5.23}],
+    a_bangle:[ant(()=>bangleModel(true,true)),{y:0,z:7.32}],
+    a_pendant:[ant(()=>pendantModel('med')),{y:-1.05,z:9.07}],
+    a_earring:[ant(()=>jhumkaModel(true)),{y:-.8,z:6.28}]
+  };
+  for(const k in WJ){
+    const [mk,o]=WJ[k],sc=new T.Scene(); sc.environment=env2; addLights(sc);
+    const m=mk(); m.rotation.x+=o.rx||0; m.rotation.y+=o.ry||0; m.position.y=o.y; sc.add(m);
+    const cam=new T.PerspectiveCamera(32,1,.1,50); cam.position.set(0,0,o.z); cam.lookAt(0,0,0);
+    r2.render(sc,cam); r2.render(sc,cam);
+    done['w_'+k]=r2.domElement.toDataURL('image/png');
+  }
+  r2.dispose(); window.SHOTS=done;
+  r.dispose();
+  document.querySelectorAll('img[data-m]').forEach(im=>{
+    im.onload=()=>im.classList.add('ok'); im.src=done[im.dataset.m];
+    im.parentElement.classList.remove('ph'); if(im.parentElement.classList.contains('img'))im.parentElement.classList.remove('ph');
+  });
+}catch(e){console.warn('3D images unavailable',e)}
+
+try{
+  /* hero: live, draggable ring */
+  const cv=document.getElementById('hero3d'),stage=document.getElementById('stage');
+  const r=setupRenderer(new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true}));
+  r.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new T.Scene(); scene.environment=makeEnv(r); addLights(scene);
+  const ring=ringModel(),pivot=new T.Group(); ring.position.y=-.37; pivot.add(ring); pivot.rotation.x=.42; scene.add(pivot);
+  const cam=new T.PerspectiveCamera(32,1,.1,50); cam.position.set(0,.2,8.4);
+  const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+  fit(); new ResizeObserver(fit).observe(stage);
+  let drag=false,lx=0,ly=0,vy=.006,tx=.42,mx=0;
+  stage.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;stage.setPointerCapture(e.pointerId)});
+  stage.addEventListener('pointerup',()=>drag=false);
+  stage.addEventListener('pointermove',e=>{
+    if(drag){vy=(e.clientX-lx)*.008;pivot.rotation.y+=vy;tx=Math.max(-.2,Math.min(1.1,tx+(e.clientY-ly)*.006));lx=e.clientX;ly=e.clientY}
+    else{const b=stage.getBoundingClientRect();mx=((e.clientX-b.left)/b.width-.5)*.4}
+  });
+  let vis=true; new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(stage);
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,clock=new T.Clock();
+  (function loop(){
+    requestAnimationFrame(loop); if(!vis)return;
+    const t=clock.getElapsedTime();
+    if(!drag&&!reduce){vy+=(.006-vy)*.04;pivot.rotation.y+=vy}
+    pivot.rotation.x+=(tx-pivot.rotation.x)*.08;
+    pivot.position.y=Math.sin(t*1.2)*.12; cam.position.x+=(mx*3-cam.position.x)*.05; cam.lookAt(0,0,0);
+    r.render(scene,cam);
+  })();
+}catch(e){console.warn('Hero 3D unavailable',e)}
+
+/* ---------- product viewer: spin in 3D, or see it worn ---------- */
+const PD={
+  ring2:{n:'Seraphine Solitaire',p:'$3,200',d:'A round brilliant ringed by a halo of pavé diamonds, set in 18k rose gold.',s:['1.2 ct centre stone, D colour, VS1','0.4 ct halo diamonds','18k recycled rose gold'],sz:['5','6','7','8'],sc:'hand'},
+  pendant:{n:'Dewdrop Pendant',p:'$1,850',d:'A pear-cut diamond in a rose gold bezel, hanging from a fine cable chain.',s:['0.8 ct pear diamond, E colour, VS2','18k recycled rose gold','Chain length 42 cm'],sz:['40 cm','42 cm','45 cm'],sc:'neck'},
+  earring:{n:'Aurora Drop Earrings',p:'$2,400',d:'A round stud that carries a pear-cut drop. Light moves with every turn of the head.',s:['0.9 ct total, F colour, VS1','18k recycled rose gold','Secure butterfly backs'],sz:null,sc:'ear'},
+  bangle:{n:'Lumen Bangle',p:'$1,150',d:'A polished rose gold bangle set with three graduated diamonds on the top of the wrist.',s:['0.5 ct total, G colour, VS2','18k recycled rose gold','Hinged, slips on easily'],sz:['S','M','L'],sc:'hand'}
+};
+const HAND='<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><path d="M165 500L174 360C176 336 264 336 266 360L276 500Z" fill="var(--sk)"/><rect x="150" y="232" width="140" height="146" rx="52" fill="var(--sk)"/><ellipse cx="220" cy="330" rx="50" ry="30" fill="var(--sh)" opacity=".25"/><g fill="none" stroke="var(--sk)" stroke-linecap="round"><path d="M178 250L170 122" stroke-width="32"/><path d="M214 246L216 90" stroke-width="34"/><path d="M250 250L258 114" stroke-width="31"/><path d="M280 268L300 172" stroke-width="26"/><path d="M158 332L110 264" stroke-width="36"/></g><g fill="none" stroke="#F7A6C1" stroke-linecap="round"><path d="M171 134L170 124" stroke-width="20"/><path d="M216 102L216 92" stroke-width="22"/><path d="M257 126L258 116" stroke-width="20"/><path d="M297.6 184L299.6 174" stroke-width="17"/><path d="M117 274L111.2 265.6" stroke-width="23"/></g><g stroke="var(--sh)" stroke-width="1.6" fill="none" opacity=".5" stroke-linecap="round"><path d="M164 192q6 4 12 0M208 176q6 4 12 0M246 190q6 4 12 0M170 150q4 3 8 0M212 125q4 3 8 0"/></g><path d="M148 500L160 452Q220 436 280 452L292 500Z" fill="#0b0b0b"/><path d="M160 452Q220 436 280 452" stroke="#F7A6C1" stroke-width="1.5" fill="none"/></svg>';
+const SC={
+  hand:HAND,
+  neck:'<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><path d="M122 0C100 110 108 240 132 340L150 340L150 0Z" fill="#150c10"/><path d="M278 0C300 110 292 240 268 340L250 340L250 0Z" fill="#150c10"/><path d="M140 0V140C140 205 170 242 200 244C230 242 260 205 260 140V0Z" fill="var(--sk)"/><path d="M171 236C172 292 168 322 148 346L252 346C232 322 228 292 229 236Z" fill="var(--sh)"/><path d="M170 236Q200 262 230 236Q200 252 170 236Z" fill="#000" opacity=".18"/><path d="M192 160Q200 168 208 160" stroke="var(--sh)" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M182 205Q191 198 200 202Q209 198 218 205Q209 216 200 217Q191 216 182 205Z" fill="#c4607f"/><path d="M183 205Q200 209 217 205" stroke="#8d3a55" fill="none" stroke-width="1.2"/><path d="M0 500V430C0 392 70 366 148 344C172 372 228 372 252 344C330 366 400 392 400 430V500Z" fill="var(--sk)"/><path d="M150 352Q175 366 198 362M250 352Q225 366 202 362" stroke="var(--sh)" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/><path d="M0 500V448C60 438 128 424 160 400L200 472L240 400C272 424 340 438 400 448V500Z" fill="#0b0b0b"/><path d="M160 400L200 472L240 400" stroke="#F7A6C1" stroke-width="1.5" fill="none"/></svg>',
+  ear:'<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><path d="M95 250C70 120 130 60 200 58C270 60 330 120 305 250C300 330 285 380 262 392L138 392C115 380 100 330 95 250Z" fill="#150c10"/><path d="M165 330C166 390 160 420 120 450L280 450C240 420 234 390 235 330Z" fill="var(--sh)"/><path d="M0 500V470C0 450 70 440 120 438L280 438C330 440 400 450 400 470V500Z" fill="var(--sk)"/><path d="M0 500V478C70 462 140 466 200 484C260 466 330 462 400 478V500Z" fill="#0b0b0b"/><ellipse cx="114" cy="238" rx="11" ry="26" fill="var(--sk)"/><ellipse cx="286" cy="238" rx="11" ry="26" fill="var(--sk)"/><path d="M112 224Q118 238 112 252M288 224Q282 238 288 252" stroke="var(--sh)" stroke-width="2" fill="none"/><path d="M118 190C118 120 150 100 200 100C250 100 282 120 282 190C282 270 250 340 200 346C150 340 118 270 118 190Z" fill="var(--sk)"/><path d="M112 215C100 120 140 84 200 84C260 84 300 120 288 215C284 170 262 128 200 122C138 128 116 170 112 215Z" fill="#150c10"/><ellipse cx="167" cy="198" rx="17" ry="7" fill="#F7A6C1" opacity=".35"/><ellipse cx="233" cy="198" rx="17" ry="7" fill="#F7A6C1" opacity=".35"/><path d="M148 178Q166 168 186 176M214 176Q234 168 252 178" stroke="#150c10" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M152 202Q167 212 182 202M218 202Q233 212 248 202" stroke="#150c10" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M196 215Q192 250 188 262Q200 272 212 262Q208 250 204 215" stroke="var(--sh)" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="150" cy="260" rx="20" ry="12" fill="#F7A6C1" opacity=".2"/><ellipse cx="250" cy="260" rx="20" ry="12" fill="#F7A6C1" opacity=".2"/><path d="M172 300Q186 290 200 296Q214 290 228 300Q214 316 200 318Q186 316 172 300Z" fill="#d9547f"/><path d="M173 300Q200 306 227 300" stroke="#8d3a55" stroke-width="1.2" fill="none"/></svg>'
+};
+const OV={
+  pendant:['left:35.25%;top:64.8%;width:29.5%'],
+  earring:['left:20.6%;top:50.8%;width:15.8%','left:63.6%;top:50.8%;width:15.8%;transform:scaleX(-1)'],
+  ring2:['left:55%;top:34.4%;width:16.4%;transform:rotate(3deg)'],
+  bangle:['left:38.3%;top:63.6%;width:33.6%']
+};
+const mdl=document.getElementById('mdl'),vw=document.getElementById('vw'),pcv=document.getElementById('pcv'),wrn=document.getElementById('wrn'),tone=document.getElementById('tone');
+let P3=null,pv=null,run=false,pdrag=false,plx=0;
+
+function start3d(key){
+  if(!window.JOBS)return;
+  const w=vw.clientWidth,h=vw.clientHeight;
+  if(!P3){
+    P3={r:setupRenderer(new T.WebGLRenderer({canvas:pcv,antialias:true,alpha:true})),cam:new T.PerspectiveCamera(32,1,.1,50)};
+    P3.r.setPixelRatio(Math.min(devicePixelRatio,2)); P3.env=makeEnv(P3.r);
+  }
+  P3.r.setSize(w,h,false); P3.cam.aspect=w/h; P3.cam.updateProjectionMatrix();
+  const [mk,o]=JOBS[key]; P3.sc=new T.Scene(); P3.sc.environment=P3.env; addLights(P3.sc);
+  const m=mk(); m.position.y=o.y; pv=new T.Group(); pv.add(m); pv.rotation.set((o.rx||0)*.6,o.ry||0,0); P3.sc.add(pv);
+  P3.cam.position.set(0,.4,o.z); P3.cam.lookAt(0,0,0);
+  if(!run){run=true;(function lp(){if(!run)return;requestAnimationFrame(lp);if(!pdrag)pv.rotation.y+=.006;P3.r.render(P3.sc,P3.cam)})()}
+}
+function setTab(t){
+  const w=t==='worn';
+  pcv.style.display=w?'none':'block'; wrn.style.display=w?'block':'none'; tone.style.display=w?'flex':'none';
+  mdl.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+}
+function openPiece(key){
+  const d=PD[key]; if(!d)return;
+  mdl.classList.add('open'); document.body.style.overflow='hidden';
+  document.getElementById('pn').textContent=d.n; document.getElementById('pp').textContent=d.p; document.getElementById('pd').textContent=d.d;
+  document.getElementById('ps').innerHTML=d.s.map(s=>'<li>'+s+'</li>').join('');
+  document.getElementById('sizes').innerHTML=d.sz?d.sz.map((s,i)=>'<button class="'+(i===1?'on':'')+'">'+s+'</button>').join(''):'';
+  const src=(window.SHOTS||{})['w_'+key]||'';
+  wrn.innerHTML=SC[d.sc]+OV[key].map(st=>'<img class="jw" alt="" src="'+src+'" style="'+st+'">').join('');
+  setTab('3d'); start3d(key);
+}
+function closePiece(){run=false;mdl.classList.remove('open');document.body.style.overflow=''}
+
+document.querySelectorAll('.card').forEach(c=>{
+  c.tabIndex=0;
+  const go=()=>openPiece(c.querySelector('img[data-m]').dataset.m);
+  c.addEventListener('click',e=>{if(!e.target.closest('.heart,.add'))go()});
+  c.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target===c)go()});
+});
+mdl.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)});
+tone.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  tone.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+  wrn.style.setProperty('--sk',b.dataset.sk); wrn.style.setProperty('--sh',b.dataset.sh);
+});
+document.getElementById('sizes').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  e.currentTarget.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+});
+document.getElementById('pa').addEventListener('click',e=>{
+  count.textContent=+count.textContent+1; e.target.textContent='Added to bag'; setTimeout(()=>e.target.textContent='Add to bag',1400);
+});
+document.getElementById('pclose').addEventListener('click',closePiece);
+mdl.addEventListener('click',e=>{if(e.target===mdl)closePiece()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&mdl.classList.contains('open'))closePiece()});
+vw.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;pdrag=true;plx=e.clientX;vw.setPointerCapture(e.pointerId)});
+vw.addEventListener('pointerup',()=>pdrag=false);
+vw.addEventListener('pointermove',e=>{if(pdrag&&pv){pv.rotation.y+=(e.clientX-plx)*.008;plx=e.clientX}});
+
+/* ---------- front page: shop by category ---------- */
+Object.assign(PD,{
+  stud:{n:'Everyday Studs',p:'$640',d:'Small brilliant studs in rose gold that go from morning to night.',s:['0.5 ct total, G colour, VS2','18k recycled rose gold','Secure screw backs'],sz:null,sc:'ear'},
+  a_bangle:{n:'Heirloom Bangle',p:'$1,480',d:'An antique-finish bangle with a beaded border and three diamonds, in the spirit of family heirlooms.',s:['0.5 ct total, G colour, VS2','18k rose gold, antique finish','Hand-beaded border'],sz:['S','M','L'],sc:'hand'},
+  a_pendant:{n:'Temple Medallion',p:'$2,150',d:'A round medallion with a beaded rim and a centre diamond, finished in antique gold.',s:['0.4 ct round diamond, F colour, VS1','18k rose gold, antique finish','Chain length 45 cm'],sz:['42 cm','45 cm','48 cm'],sc:'neck'},
+  a_earring:{n:'Regal Jhumka Earrings',p:'$1,920',d:'Domed jhumkas with a beaded surface and pearl drops, finished in antique gold.',s:['Freshwater pearls, 0.2 ct diamonds','18k rose gold, antique finish','Secure screw backs'],sz:null,sc:'ear'}
+});
+Object.assign(OV,{
+  stud:['left:23%;top:48%;width:11%','left:66%;top:48%;width:11%'],
+  a_bangle:OV.bangle,
+  a_pendant:['left:35.25%;top:64.5%;width:29.5%'],
+  a_earring:['left:20.6%;top:49.5%;width:15.8%','left:63.6%;top:49.5%;width:15.8%;transform:scaleX(-1)']
+});
+const CAT={ring2:'festival',earring:'festival',pendant:'daily',bangle:'daily',stud:'daily',a_bangle:'antique',a_pendant:'antique',a_earring:'antique'};
+document.querySelectorAll('#best .card').forEach(c=>c.dataset.cat=CAT[c.querySelector('img[data-m]').dataset.m]);
+const front=document.getElementById('front'),chips=document.getElementById('chips');
+function applyCat(c){
+  document.querySelectorAll('#best .card').forEach(card=>{const on=c==='all'||card.dataset.cat===c;card.hidden=!on;if(on)card.classList.add('in')});
+  chips.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c===c));
+}
+function showFront(on){front.classList.toggle('gone',!on);document.body.style.overflow=on?'hidden':''}
+document.body.style.overflow='hidden';
+front.addEventListener('click',e=>{
+  const b=e.target.closest('[data-c]'); if(!b)return;
+  applyCat(b.dataset.c); showFront(false); document.getElementById('best').scrollIntoView({behavior:'smooth'});
+});
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)applyCat(b.dataset.c)});
+document.querySelector('nav .logo').addEventListener('click',e=>{e.preventDefault();showFront(true)});
+</script>
+</body>
+</html>
